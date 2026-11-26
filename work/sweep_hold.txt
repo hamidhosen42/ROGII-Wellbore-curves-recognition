@@ -1,0 +1,7 @@
+=== Thu Nov 26 02:52:47 +06 2026 hold40
+{"method": "host", "thr": 0.15} | wells 40/40 | mean S = 0.3433 | pairs 1.82 missed 3.04 spurious 2.93 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "min_track": 800} | wells 40/40 | mean S = 0.3691 | pairs 1.81 missed 3.05 spurious 2.03 | 0.84 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "dup": 0, "thr": 0.5, "group_min_pix": 800} | wells 40/40 | mean S = 0.5871 | pairs 2.23 missed 2.63 spurious 0.66 | 0.83 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "dup": 0, "thr": 0.3, "group_min_pix": 800} | wells 40/40 | mean S = 0.5903 | pairs 2.23 missed 2.62 spurious 0.64 | 0.82 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "dup": 0, "thr": 0.4, "group_min_pix": 1200} | wells 40/40 | mean S = 0.5925 | pairs 2.20 missed 2.66 spurious 0.54 | 0.83 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "dup": 2, "thr": 0.15, "group_min_pix": 400} | wells 40/40 | mean S = 0.5566 | pairs 2.50 missed 2.36 spurious 1.52 | 1.29 MB/well

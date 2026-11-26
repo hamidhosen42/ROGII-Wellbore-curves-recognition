@@ -1,0 +1,28 @@
+=== Thu Nov 26 01:22:48 +06 2026 val40
+{"method": "host", "thr": 0.15} | wells 40/40 | mean S = 0.4846 | pairs 1.80 missed 2.05 spurious 2.26 | 0.85 MB/well
+{"method": "host", "thr": 0.08} | wells 40/40 | mean S = 0.4821 | pairs 1.77 missed 2.08 spurious 2.25 | 0.87 MB/well
+{"method": "host", "thr": 0.1} | wells 40/40 | mean S = 0.4848 | pairs 1.79 missed 2.06 spurious 2.22 | 0.86 MB/well
+{"method": "host", "thr": 0.12} | wells 40/40 | mean S = 0.4834 | pairs 1.79 missed 2.06 spurious 2.22 | 0.86 MB/well
+{"method": "host", "thr": 0.2} | wells 40/40 | mean S = 0.4889 | pairs 1.83 missed 2.02 spurious 2.30 | 0.84 MB/well
+{"method": "host", "thr": 0.25} | wells 40/40 | mean S = 0.4884 | pairs 1.83 missed 2.02 spurious 2.28 | 0.84 MB/well
+{"method": "host", "thr": 0.3} | wells 40/40 | mean S = 0.4893 | pairs 1.85 missed 2.00 spurious 2.28 | 0.83 MB/well
+{"method": "host", "thr": 0.15, "gap_max": 0} | wells 40/40 | mean S = 0.4565 | pairs 1.72 missed 2.13 spurious 2.61 | 0.83 MB/well
+{"method": "host", "thr": 0.15, "gap_max": 500} | wells 40/40 | mean S = 0.4858 | pairs 1.79 missed 2.06 spurious 2.18 | 0.84 MB/well
+{"method": "host", "thr": 0.15, "gap_max": 3000} | wells 40/40 | mean S = 0.4817 | pairs 1.80 missed 2.05 spurious 2.39 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "gap_max": 6000} | wells 40/40 | mean S = 0.4798 | pairs 1.80 missed 2.05 spurious 2.45 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "col_max": 60} | wells 40/40 | mean S = 0.4821 | pairs 1.79 missed 2.06 spurious 2.31 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "col_max": 160} | wells 40/40 | mean S = 0.4850 | pairs 1.80 missed 2.05 spurious 2.27 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "col_max": 250} | wells 40/40 | mean S = 0.4835 | pairs 1.79 missed 2.06 spurious 2.30 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "min_track": 50} | wells 40/40 | mean S = 0.4798 | pairs 1.80 missed 2.05 spurious 2.43 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "min_track": 200} | wells 40/40 | mean S = 0.4904 | pairs 1.80 missed 2.05 spurious 2.04 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "min_track": 400} | wells 40/40 | mean S = 0.5000 | pairs 1.80 missed 2.05 spurious 1.71 | 0.84 MB/well
+{"method": "host", "thr": 0.15, "min_track": 800} | wells 40/40 | mean S = 0.5076 | pairs 1.79 missed 2.06 spurious 1.41 | 0.83 MB/well
+{"method": "host", "thr": 0.15, "dx_base": 6} | wells 40/40 | mean S = 0.4781 | pairs 1.79 missed 2.06 spurious 2.38 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "dx_base": 20} | wells 40/40 | mean S = 0.4890 | pairs 1.80 missed 2.05 spurious 2.15 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "dx_base": 30} | wells 40/40 | mean S = 0.4926 | pairs 1.80 missed 2.05 spurious 2.09 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "dx_slope": 0.03} | wells 40/40 | mean S = 0.4835 | pairs 1.80 missed 2.05 spurious 2.28 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "dx_slope": 0.12} | wells 40/40 | mean S = 0.4857 | pairs 1.80 missed 2.05 spurious 2.24 | 0.85 MB/well
+{"method": "host", "thr": 0.15, "simplify": 2.0} | wells 40/40 | mean S = 0.4658 | pairs 1.74 missed 2.11 spurious 2.25 | 0.61 MB/well
+{"method": "tour", "thr": 0.15, "dup": 2, "min_pix": 10, "join_r": 6, "group_min_pix": 400} | wells 40/40 | mean S = 0.6429 | pairs 2.27 missed 1.58 spurious 1.35 | 1.36 MB/well
+{"method": "tour", "thr": 0.15, "dup": 2, "min_pix": 10, "join_r": 10, "group_min_pix": 400} | wells 40/40 | mean S = 0.6449 | pairs 2.23 missed 1.62 spurious 1.23 | 1.38 MB/well
+=== done Thu Nov 26 02:08:05 +06 2026

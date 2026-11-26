@@ -1,0 +1,15 @@
+{
+  "id": "hosen42/rogii2-unet-baseline",
+  "title": "rogii2 unet baseline",
+  "code_file": "rogii2_unet.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "competition_sources": [
+    "rogii-2-wellbore-curve-tracing"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

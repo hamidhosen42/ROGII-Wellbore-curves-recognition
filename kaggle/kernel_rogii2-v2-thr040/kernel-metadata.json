@@ -1,0 +1,15 @@
+{
+  "id": "hosen42/rogii2-v2-thr040",
+  "title": "rogii2 v2 thr040",
+  "code_file": "rogii2_cpu_lgbm.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "rogii-2-wellbore-curve-tracing"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,7 @@
+=== Thu Nov 26 02:24:16 +06 2026 val40
+{"method": "tour", "min_pix": 10, "join_r": 10, "thr": 0.3, "dup": 0, "group_min_pix": 800} | wells 40/40 | mean S = 0.6798 | pairs 1.98 missed 1.87 spurious 0.38 | 0.83 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "thr": 0.4, "dup": 0, "group_min_pix": 800} | wells 40/40 | mean S = 0.6812 | pairs 1.98 missed 1.87 spurious 0.37 | 0.83 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "thr": 0.3, "dup": 0, "group_min_pix": 1200} | wells 40/40 | mean S = 0.6781 | pairs 1.94 missed 1.91 spurious 0.30 | 0.82 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "thr": 0.4, "dup": 0, "group_min_pix": 400} | wells 40/40 | mean S = 0.6683 | pairs 2.00 missed 1.85 spurious 0.59 | 0.84 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 10, "thr": 0.5, "dup": 0, "group_min_pix": 800} | wells 40/40 | mean S = 0.6828 | pairs 1.98 missed 1.87 spurious 0.37 | 0.82 MB/well
+{"method": "tour", "min_pix": 10, "join_r": 6, "thr": 0.3, "dup": 0, "group_min_pix": 800} | wells 40/40 | mean S = 0.6764 | pairs 2.00 missed 1.85 spurious 0.43 | 0.82 MB/well

@@ -1,0 +1,21 @@
+# secrets
+token*.txt
+kaggle.json
+.kaggle/
+# competition data: the rules forbid re-uploading it
+data/
+# environment, caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# large outputs, weights, other repos
+ref/
+repo/
+*.zip
+*.pt
+*.npy
+work/*
+!work/*.txt
+!work/*.json
+!work/*.py
