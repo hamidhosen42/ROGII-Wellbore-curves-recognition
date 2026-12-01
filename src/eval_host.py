@@ -3,6 +3,7 @@
 Usage: CFG='{"method":"host","thr":0.15}' .venv/bin/python src/eval_host.py <ids.txt> [more ids files]
   method "host": host.curves_from_mask(prob >= thr*255, rgb, **kw)
   method "tour": link.mask_to_curves(prob >= thr*255, None, **kw)
+  method "track": track.track_curves(prob >= thr*255, **kw)  (row-wise tracker, src/track.py)
 Extra keys of CFG go to that function. Wells whose map is not cached yet are skipped (the count is printed).
 """
 import json, os, sys, time
@@ -14,7 +15,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "data"), os.path.join(ROOT, "src")]
-import metric, host, link  # noqa: E402
+import metric, host, link, track, colour_link, mono, colour_rows  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 CFG = json.loads(os.environ.get("CFG", '{"method":"host","thr":0.15}'))
@@ -29,8 +30,24 @@ def run(job):
     if method == "host":
         rgb = np.asarray(Image.open(os.path.join(ROOT, "data", "train_images_b12", f"{wid}.tif")).convert("RGB"))
         pred = host.curves_from_mask(mask, rgb, **cfg)
+    elif method == "colour":
+        rgb = np.asarray(Image.open(os.path.join(ROOT, "data", "train_images_b12", f"{wid}.tif")).convert("RGB"))
+        pred = colour_link.colour_curves(mask, rgb, **cfg)
+    elif method == "crows":
+        rgb = np.asarray(Image.open(os.path.join(ROOT, "data", "train_images_b12", f"{wid}.tif")).convert("RGB"))
+        pred = colour_rows.colour_row_curves(mask, rgb, **cfg)
+    elif method == "mono":
+        rgb = None
+        if cfg.pop("rgb", True):
+            rgb = np.asarray(Image.open(os.path.join(ROOT, "data", "train_images_b12", f"{wid}.tif")).convert("RGB"))
+        pred = mono.mono_curves(mask, rgb, **cfg)
+    elif method == "track":
+        pred = track.track_curves(mask, **cfg)
     else:
-        pred = link.mask_to_curves(mask, None, **cfg)
+        rgb = None
+        if cfg.pop("rgb", False):
+            rgb = np.asarray(Image.open(os.path.join(ROOT, "data", "train_images_b12", f"{wid}.tif")).convert("RGB"))
+        pred = link.mask_to_curves(mask, rgb, **cfg)
     cell = json.dumps(pred, separators=(",", ":"))
     gt = metric._parse_curves(gt_cell, ValueError, wid)
     pc = metric._parse_curves(cell, metric.ParticipantVisibleError, wid)

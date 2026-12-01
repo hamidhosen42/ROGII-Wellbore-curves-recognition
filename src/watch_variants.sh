@@ -4,7 +4,7 @@ P="/Users/md.hamidhosen/Documents/Kaggle/ROGII Wellbore curves recognition"; cd 
 export KAGGLE_API_TOKEN="$(tr -d '[:space:]' < token.txt)"; K=.venv/bin/kaggle; SLUG=rogii2-host-variants
 while true; do
   st=$($K kernels status hosen42/$SLUG 2>&1 | tail -1); echo "$(date -u +%H:%M) $st"
-  case "$st" in *RUNNING*|*QUEUED*|*429*|*rror\ *) sleep 300;; *) break;; esac
+  case "$st" in *RUNNING*|*QUEUED*) sleep 300;; *) break;; esac
 done
 [[ "$st" == *COMPLETE* ]] || { echo "not complete: $st"; exit 1; }
 out=work/kout/$SLUG; rm -rf $out; mkdir -p $out
