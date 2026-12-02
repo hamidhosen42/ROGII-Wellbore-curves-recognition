@@ -1,0 +1,15 @@
+== C merge_px 10 same ink / 5 other ink
+train val40 (3340 curves, 27% keep) -> score hold40
+  thr None   S 0.5771 pairs 3.18 missed 1.68 spurious 3.56
+  thr 0.1    S 0.6219 pairs 2.95 missed 1.91 spurious 2.18
+  thr 0.15   S 0.6288 pairs 2.90 missed 1.96 spurious 1.94
+  thr 0.2    S 0.6290 pairs 2.83 missed 2.03 spurious 1.67
+  thr 0.3    S 0.6201 pairs 2.68 missed 2.18 spurious 1.42
+  thr oracle S 0.6852 pairs 2.89 missed 1.97 spurious 0.96
+train hold40 (3038 curves, 38% keep) -> score val40
+  thr None   S 0.6794 pairs 2.81 missed 1.04 spurious 3.12
+  thr 0.1    S 0.7323 pairs 2.64 missed 1.21 spurious 1.63
+  thr 0.15   S 0.7349 pairs 2.59 missed 1.26 spurious 1.42
+  thr 0.2    S 0.7300 pairs 2.53 missed 1.32 spurious 1.29
+  thr 0.3    S 0.7324 pairs 2.48 missed 1.37 spurious 0.99
+  thr oracle S 0.7636 pairs 2.60 missed 1.25 spurious 0.64

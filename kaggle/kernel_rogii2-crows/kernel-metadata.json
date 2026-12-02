@@ -1,0 +1,18 @@
+{
+  "id": "hosen42/rogii2-crows",
+  "title": "rogii2 crows",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "competition_sources": [
+    "rogii-2-wellbore-curve-tracing"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "asimandia/rogii-baseline-unet-2gpu-local"
+  ]
+}

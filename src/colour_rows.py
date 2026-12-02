@@ -16,7 +16,7 @@ from skimage.measure import approximate_polygon
 from skimage.morphology import skeletonize
 
 DEFAULTS = dict(k=10, merge_de=25.0, l_weight=0.5, join_x=4, join_y=40, min_pix=300, min_rows=100, wide=6,
-                part_gap=60, simplify=1.0, max_curves=300, grey_chroma=12.0, seed=0, merge_px=10.0, merge_share=0.5, merge_min_rows=30, multi_gap=20, multi_share=0.3)
+                part_gap=60, simplify=1.0, max_curves=300, grey_chroma=12.0, seed=0, merge_px=10.0, merge_share=0.5, merge_min_rows=30, multi_gap=20, multi_share=0.3, merge_col_de=1e9, merge_px_far=None)
 
 
 def _palette(f, k, merge_de, seed):
@@ -81,7 +81,7 @@ def colour_row_curves(mask, rgb, **kw):
     C = _palette(f, p["k"], p["merge_de"], p["seed"])
     lbl = ((f[:, None, :] - C[None]) ** 2).sum(-1).argmin(1)
     kern = cv2.getStructuringElement(cv2.MORPH_RECT, (2 * p["join_x"] + 1, 2 * p["join_y"] + 1))
-    raw = []
+    raw, rawcol = [], []
     for c in range(len(C)):
         sel = lbl == c
         if sel.sum() < p["min_pix"]:
@@ -118,10 +118,11 @@ def colour_row_curves(mask, rgb, **kw):
                 if used.sum() == before or len(pts) < 2:
                     break
                 if pts[-1, 1] - pts[0, 1] >= p["min_rows"]:
-                    raw.append(pts)
+                    raw.append(pts); rawcol.append(C[c])
     # one curve read from several colour layers (light / dark parts of one ink): pieces that run together are merged.
     # Two pieces are the same curve when, over the rows they share, most are within merge_px of each other.
-    raw.sort(key=lambda q: -len(q))
+    order_ = sorted(range(len(raw)), key=lambda i: -len(raw[i]))
+    raw = [raw[i] for i in order_]; rawcol = [rawcol[i] for i in order_]
     prof = []
     for q in raw:
         r, i = np.unique(q[:, 1].astype(np.int64), return_index=True)
@@ -139,7 +140,11 @@ def colour_row_curves(mask, rgb, **kw):
             if ri[-1] < rj[0] or ri[0] > rj[-1]:
                 continue
             com, ia, ib = np.intersect1d(ri, rj, assume_unique=True, return_indices=True)
-            if len(com) >= p["merge_min_rows"] and (np.abs(xi[ia] - xj[ib]) <= p["merge_px"]).mean() >= p["merge_share"]:
+            de = np.linalg.norm(rawcol[i] - rawcol[j])
+            if de > p["merge_col_de"]:
+                continue                                  # different inks: two curves running side by side
+            px = p["merge_px"] if (p["merge_px_far"] is None or de <= 40) else p["merge_px_far"]
+            if len(com) >= p["merge_min_rows"] and (np.abs(xi[ia] - xj[ib]) <= px).mean() >= p["merge_share"]:
                 a_, b_ = find(i), find(j)
                 if a_ != b_:
                     root[max(a_, b_)] = min(a_, b_)     # the longer piece (lower index) stays the root

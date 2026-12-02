@@ -19,7 +19,7 @@ def build(w):
     f = f'{CACHE}/{w}.pkl'
     if os.path.exists(f):
         return pickle.load(open(f, 'rb'))
-    p = np.asarray(Image.open(f'data/prob_host/{w}.png')); m = p >= 102
+    p = np.asarray(Image.open(f'data/prob_host/{w}.png')); m = p >= int(round(float(os.environ.get('MTHR', 0.4)) * 255))
     rgb = np.asarray(Image.open(f'data/train_images_b12/{w}.tif').convert('RGB'))
     L = np.asarray(Image.open(f'data/train_masks_b12/{w}.png'))
     d, (iy, ix) = ndi.distance_transform_edt(L == 0, return_indices=True)
@@ -64,7 +64,7 @@ if __name__ == '__main__':
                             lgb.Dataset(Xtr, ytr), 300)
             print(f'train {tr} ({len(ytr)} curves, {ytr.mean():.0%} keep) -> score {te}')
             rows = []
-            for t in (None, 0.2, 0.3, 0.4, 0.5, 0.6, 'oracle'):
+            for t in (None, 0.1, 0.15, 0.2, 0.25, 0.3, 'oracle'):
                 jobs = []
                 for w, c, X, y in data[te]:
                     if t is None:

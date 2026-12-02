@@ -1,0 +1,26 @@
+== k=16
+train val40 (2900 curves, 27% keep) -> score hold40
+  thr None   S 0.5713 pairs 2.75 missed 2.11 spurious 2.94
+  thr 0.1    S 0.6127 pairs 2.69 missed 2.17 spurious 1.84
+  thr 0.15   S 0.6144 pairs 2.64 missed 2.21 spurious 1.63
+  thr 0.2    S 0.6144 pairs 2.58 missed 2.28 spurious 1.46
+  thr oracle S 0.6643 pairs 2.59 missed 2.27 spurious 0.72
+train hold40 (2342 curves, 34% keep) -> score val40
+  thr None   S 0.6808 pairs 2.66 missed 1.19 spurious 2.81
+  thr 0.1    S 0.7318 pairs 2.49 missed 1.36 spurious 1.29
+  thr 0.15   S 0.7321 pairs 2.46 missed 1.39 spurious 1.19
+  thr 0.2    S 0.7305 pairs 2.41 missed 1.44 spurious 1.01
+  thr oracle S 0.7583 pairs 2.50 missed 1.35 spurious 0.54
+== k=24
+train val40 (2922 curves, 28% keep) -> score hold40
+  thr None   S 0.5718 pairs 2.77 missed 2.09 spurious 2.96
+  thr 0.1    S 0.6114 pairs 2.66 missed 2.20 spurious 1.79
+  thr 0.15   S 0.6101 pairs 2.60 missed 2.26 spurious 1.62
+  thr 0.2    S 0.6095 pairs 2.56 missed 2.30 spurious 1.43
+  thr oracle S 0.6665 pairs 2.61 missed 2.24 spurious 0.71
+train hold40 (2357 curves, 34% keep) -> score val40
+  thr None   S 0.6789 pairs 2.66 missed 1.19 spurious 2.83
+  thr 0.1    S 0.7278 pairs 2.48 missed 1.37 spurious 1.28
+  thr 0.15   S 0.7276 pairs 2.42 missed 1.43 spurious 1.17
+  thr 0.2    S 0.7267 pairs 2.39 missed 1.46 spurious 1.04
+  thr oracle S 0.7550 pairs 2.49 missed 1.36 spurious 0.56

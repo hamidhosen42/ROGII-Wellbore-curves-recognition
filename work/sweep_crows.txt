@@ -1,0 +1,48 @@
+train val40 (2898 curves, 27% keep) -> score hold40
+  thr None   S 0.5719 pairs 2.77 missed 2.09 spurious 2.99
+  thr 0.1    S 0.6128 pairs 2.68 missed 2.18 spurious 1.79
+  thr 0.15   S 0.6123 pairs 2.63 missed 2.23 spurious 1.55
+  thr 0.2    S 0.6186 pairs 2.60 missed 2.25 spurious 1.37
+  thr 0.25   S 0.6042 pairs 2.50 missed 2.36 spurious 1.28
+  thr 0.3    S 0.5948 pairs 2.43 missed 2.43 spurious 1.16
+  thr oracle S 0.6651 pairs 2.61 missed 2.25 spurious 0.75
+train hold40 (2349 curves, 33% keep) -> score val40
+  thr None   S 0.6814 pairs 2.68 missed 1.17 spurious 2.83
+  thr 0.1    S 0.7287 pairs 2.51 missed 1.34 spurious 1.28
+  thr 0.15   S 0.7329 pairs 2.46 missed 1.39 spurious 1.08
+  thr 0.2    S 0.7323 pairs 2.42 missed 1.43 spurious 0.99
+  thr 0.25   S 0.7328 pairs 2.39 missed 1.46 spurious 0.89
+  thr 0.3    S 0.7361 pairs 2.38 missed 1.47 spurious 0.78
+  thr oracle S 0.7571 pairs 2.50 missed 1.35 spurious 0.57
+train val40 (3004 curves, 26% keep) -> score hold40
+  thr None   S 0.5631 pairs 2.73 missed 2.13 spurious 3.06
+  thr 0.1    S 0.6067 pairs 2.67 missed 2.19 spurious 1.79
+  thr 0.15   S 0.6075 pairs 2.60 missed 2.25 spurious 1.55
+  thr 0.2    S 0.5985 pairs 2.48 missed 2.38 spurious 1.36
+  thr 0.25   S 0.5941 pairs 2.43 missed 2.43 spurious 1.24
+  thr 0.3    S 0.5847 pairs 2.36 missed 2.50 spurious 1.11
+  thr oracle S 0.6557 pairs 2.55 missed 2.30 spurious 0.72
+train hold40 (2432 curves, 33% keep) -> score val40
+  thr None   S 0.6797 pairs 2.65 missed 1.20 spurious 2.99
+  thr 0.1    S 0.7378 pairs 2.49 missed 1.36 spurious 1.14
+  thr 0.15   S 0.7389 pairs 2.45 missed 1.40 spurious 1.00
+  thr 0.2    S 0.7369 pairs 2.38 missed 1.47 spurious 0.85
+  thr 0.25   S 0.7332 pairs 2.34 missed 1.51 spurious 0.75
+  thr 0.3    S 0.7362 pairs 2.31 missed 1.54 spurious 0.67
+  thr oracle S 0.7594 pairs 2.47 missed 1.38 spurious 0.56
+train val40 (2798 curves, 27% keep) -> score hold40
+  thr None   S 0.5701 pairs 2.75 missed 2.11 spurious 2.88
+  thr 0.1    S 0.6104 pairs 2.61 missed 2.25 spurious 1.66
+  thr 0.15   S 0.6068 pairs 2.57 missed 2.29 spurious 1.50
+  thr 0.2    S 0.6029 pairs 2.51 missed 2.35 spurious 1.41
+  thr 0.25   S 0.5924 pairs 2.41 missed 2.45 spurious 1.25
+  thr 0.3    S 0.5944 pairs 2.39 missed 2.47 spurious 1.15
+  thr oracle S 0.6585 pairs 2.56 missed 2.30 spurious 0.72
+train hold40 (2285 curves, 33% keep) -> score val40
+  thr None   S 0.6867 pairs 2.61 missed 1.24 spurious 2.49
+  thr 0.1    S 0.7389 pairs 2.46 missed 1.39 spurious 0.98
+  thr 0.15   S 0.7376 pairs 2.37 missed 1.48 spurious 0.84
+  thr 0.2    S 0.7346 pairs 2.33 missed 1.52 spurious 0.76
+  thr 0.25   S 0.7327 pairs 2.30 missed 1.55 spurious 0.74
+  thr 0.3    S 0.7305 pairs 2.26 missed 1.59 spurious 0.66
+  thr oracle S 0.7358 pairs 2.44 missed 1.41 spurious 0.54

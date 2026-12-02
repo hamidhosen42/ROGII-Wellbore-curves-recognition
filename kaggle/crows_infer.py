@@ -54,10 +54,9 @@ _BST = None
 
 def image_path(wid):
     for d in ("test_images_01", "test_images_02"):
-        for root in (DATA, os.path.dirname(find(d) or "") if os.path.exists("/kaggle") else DATA):
-            p = os.path.join(root, d, f"{wid}.tif")
-            if os.path.exists(p):
-                return p
+        p = os.path.join(DATA, d, f"{wid}.tif")
+        if os.path.exists(p):
+            return p
 
 
 def post(job):
@@ -110,7 +109,11 @@ if __name__ == "__main__":
 
     def collect(block):
         while len(pending) > (4 * args.procs if block else 0):
-            wid_, cell, png = pending.pop(0).get()
+            wid_, r = pending.pop(0)
+            try:
+                _, cell, png = r.get(timeout=1800)      # a dead worker must not hang the run
+            except Exception as e:
+                print("FAILED post (timeout/worker)", wid_, repr(e)[:120], flush=True); cell, png = "[]", None
             res[wid_] = cell
             if png is not None:
                 zips[hash(wid_) % 4].writestr(f"{wid_}.png", png)
@@ -127,7 +130,7 @@ if __name__ == "__main__":
                     prob = host.predict(net, img, devs[k])
                 p = os.path.join(TMP, f"{wid}.npy"); np.save(p, prob); del img, prob
                 with lock:
-                    pending.append(pool.apply_async(post, ((wid, p),)))
+                    pending.append((wid, pool.apply_async(post, ((wid, p),))))
                     collect(True)
             except Exception as e:
                 print("FAILED inference", wid, repr(e)[:200], flush=True)

@@ -1,0 +1,26 @@
+== A merge_px 5
+train val40 (3359 curves, 27% keep) -> score hold40
+  thr None   S 0.5767 pairs 3.26 missed 1.60 spurious 3.67
+  thr 0.1    S 0.6220 pairs 3.02 missed 1.84 spurious 2.26
+  thr 0.15   S 0.6295 pairs 2.94 missed 1.92 spurious 1.98
+  thr 0.2    S 0.6307 pairs 2.88 missed 1.98 spurious 1.83
+  thr oracle S 0.6888 pairs 2.94 missed 1.92 spurious 0.97
+train hold40 (3082 curves, 37% keep) -> score val40
+  thr None   S 0.6796 pairs 2.81 missed 1.04 spurious 3.13
+  thr 0.1    S 0.7302 pairs 2.63 missed 1.22 spurious 1.51
+  thr 0.15   S 0.7297 pairs 2.59 missed 1.26 spurious 1.39
+  thr 0.2    S 0.7292 pairs 2.54 missed 1.31 spurious 1.25
+  thr oracle S 0.7637 pairs 2.60 missed 1.25 spurious 0.64
+== B merge_col_de 40
+train val40 (3699 curves, 25% keep) -> score hold40
+  thr None   S 0.5435 pairs 3.19 missed 1.67 spurious 4.17
+  thr 0.1    S 0.6182 pairs 2.97 missed 1.88 spurious 2.37
+  thr 0.15   S 0.6273 pairs 2.90 missed 1.96 spurious 2.01
+  thr 0.2    S 0.6244 pairs 2.82 missed 2.03 spurious 1.82
+  thr oracle S 0.6843 pairs 2.89 missed 1.97 spurious 0.99
+train hold40 (3288 curves, 35% keep) -> score val40
+  thr None   S 0.6511 pairs 2.85 missed 1.00 spurious 3.58
+  thr 0.1    S 0.7121 pairs 2.67 missed 1.18 spurious 1.91
+  thr 0.15   S 0.7209 pairs 2.63 missed 1.22 spurious 1.48
+  thr 0.2    S 0.7229 pairs 2.57 missed 1.28 spurious 1.28
+  thr oracle S 0.7675 pairs 2.63 missed 1.22 spurious 0.68

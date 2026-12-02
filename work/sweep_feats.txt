@@ -1,0 +1,32 @@
+== C + dup feats
+train val40 (3340 curves, 27% keep) -> score hold40
+  thr None   S 0.5771 pairs 3.18 missed 1.68 spurious 3.56
+  thr 0.1    S 0.6217 pairs 2.94 missed 1.92 spurious 2.12
+  thr 0.15   S 0.6275 pairs 2.90 missed 1.96 spurious 1.90
+  thr 0.2    S 0.6352 pairs 2.84 missed 2.02 spurious 1.65
+  thr 0.3    S 0.6241 pairs 2.67 missed 2.19 spurious 1.38
+  thr oracle S 0.6852 pairs 2.89 missed 1.97 spurious 0.96
+  top features: p_mean, rows, row_cover, n_curves, npts, p50, H, frac_rows_well
+train hold40 (3038 curves, 38% keep) -> score val40
+  thr None   S 0.6794 pairs 2.81 missed 1.04 spurious 3.12
+  thr 0.1    S 0.7279 pairs 2.63 missed 1.22 spurious 1.64
+  thr 0.15   S 0.7292 pairs 2.58 missed 1.27 spurious 1.32
+  thr 0.2    S 0.7373 pairs 2.55 missed 1.30 spurious 1.08
+  thr 0.3    S 0.7299 pairs 2.44 missed 1.41 spurious 0.96
+  thr oracle S 0.7636 pairs 2.60 missed 1.25 spurious 0.64
+  top features: row_cover, npts, dup_de, rows, W, x_rel, jag, p_mean
+== A + dup feats
+train val40 (3359 curves, 27% keep) -> score hold40
+  thr None   S 0.5767 pairs 3.26 missed 1.60 spurious 3.67
+  thr 0.1    S 0.6262 pairs 3.00 missed 1.86 spurious 2.05
+  thr 0.15   S 0.6276 pairs 2.93 missed 1.93 spurious 1.84
+  thr 0.2    S 0.6313 pairs 2.87 missed 1.99 spurious 1.70
+  thr 0.3    S 0.6230 pairs 2.71 missed 2.15 spurious 1.47
+  thr oracle S 0.6888 pairs 2.94 missed 1.92 spurious 0.97
+train hold40 (3082 curves, 37% keep) -> score val40
+  thr None   S 0.6796 pairs 2.81 missed 1.04 spurious 3.13
+  thr 0.1    S 0.7285 pairs 2.62 missed 1.23 spurious 1.61
+  thr 0.15   S 0.7289 pairs 2.58 missed 1.27 spurious 1.34
+  thr 0.2    S 0.7300 pairs 2.55 missed 1.30 spurious 1.27
+  thr 0.3    S 0.7327 pairs 2.48 missed 1.37 spurious 1.01
+  thr oracle S 0.7637 pairs 2.60 missed 1.25 spurious 0.64
