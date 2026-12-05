@@ -19,6 +19,8 @@ while true; do
         $K kernels output hosen42/$slug -p "$out" >/dev/null 2>&1
         grep -h -E "FAILED|done,|wrote" "$out"/*.log 2>/dev/null | tail -3
         f="$out/$zip"
+        nfail=$(cat "$out"/*.log 2>/dev/null | grep -c FAILED)
+        if (( nfail > 5 )); then echo "$(date +%H:%M) $slug: $nfail FAILED wells -> NOT submitted"; done[$slug]=1; continue; fi
         if [[ -f "$f" ]] && .venv/bin/python -I validate_submission.py "$f" data/sample_submission.csv data | tee "$out/validate.txt" | grep -q '^PASS'; then
           echo "$(date +%H:%M) $slug: valid -> submitting"
           $K competitions submit -c rogii-2-wellbore-curve-tracing -f "$f" -m "$msg" 2>&1 | tail -1

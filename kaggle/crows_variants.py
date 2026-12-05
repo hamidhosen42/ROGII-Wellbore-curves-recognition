@@ -82,7 +82,10 @@ def post(wid):
         prob = np.asarray(Image.open(io.BytesIO(z.read(f"{wid}.png"))))
         rgb = np.asarray(Image.open(image_path(wid)).convert("RGB"))
         for thr, kws in sorted({(v["thr"], json.dumps(v.get("kw", {}), sort_keys=True)) for v in VARIANTS}):
-            curves = colour_rows.colour_row_curves(prob >= int(round(thr * 255)), rgb, **json.loads(kws))
+            kw = json.loads(kws); r = kw.pop("ridge", None)
+            if r:
+                kw["extra"] = colour_rows.ridge(prob, int(r))       # skeleton | prob ridge (v7)
+            curves = colour_rows.colour_row_curves(prob >= int(round(thr * 255)), rgb, **kw)
             score = {}
             for v in VARIANTS:
                 if v["thr"] != thr or json.dumps(v.get("kw", {}), sort_keys=True) != kws:

@@ -19,6 +19,15 @@ DEFAULTS = dict(k=10, merge_de=25.0, l_weight=0.5, join_x=4, join_y=40, min_pix=
                 part_gap=60, simplify=1.0, max_curves=300, grey_chroma=12.0, seed=0, merge_px=10.0, merge_share=0.5, merge_min_rows=30, multi_gap=20, multi_share=0.3, merge_col_de=1e9, merge_px_far=None)
 
 
+def ridge(prob, thr=102):
+    """row-wise ridge of a uint8 prob map: local x-maxima after a sigma-1 horizontal smoothing, prob >= thr.
+    Keeps two touching curves apart where the skeleton of the merged mask has one line."""
+    from scipy.ndimage import gaussian_filter1d
+    ps = gaussian_filter1d(prob.astype(np.float32), 1.0, axis=1)
+    l = np.pad(ps, ((0, 0), (1, 0)), mode='edge')[:, :-1]; r = np.pad(ps, ((0, 0), (0, 1)), mode='edge')[:, 1:]
+    return (prob >= thr) & (ps > l) & (ps >= r)
+
+
 def _palette(f, k, merge_de, seed):
     rng = np.random.default_rng(seed)
     s = f[rng.choice(len(f), min(200_000, len(f)), replace=False)].astype(np.float32)
@@ -71,8 +80,11 @@ def _rows_to_curve(ys, x0, x1, p, used):
 
 
 def colour_row_curves(mask, rgb, **kw):
+    extra = kw.pop('extra', None)                       # optional thin pixels OR-ed into the skeleton (e.g. prob ridge)
     p = dict(DEFAULTS, **kw)
     sk = skeletonize(np.asarray(mask, bool))
+    if extra is not None:
+        sk = sk | extra
     ys, xs = np.nonzero(sk)
     if len(ys) == 0:
         return []

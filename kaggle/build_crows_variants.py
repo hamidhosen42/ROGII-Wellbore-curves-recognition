@@ -8,7 +8,8 @@ slug = sys.argv[3] if len(sys.argv) > 3 else "rogii2-crows-variants"
 V = json.loads(variants)
 MODELS = {"t40": "work/crows_cache/v2/filter_all.txt", "t30": "work/crows_cache/v2_t30/filter_all.txt",
           "t50": "work/crows_cache/v2_t50/filter_all.txt",
-          "c5": "work/crows_cache/v5_mixed/filter_all.txt"}
+          "c5": "work/crows_cache/v5_mixed/filter_all.txt",
+          "c7": "work/crows_cache/v7_ridge/filter_all.txt"}
 src = open(os.path.join(HERE, "crows_variants.py")).read()
 def module(name):
     code = open(os.path.join(ROOT, "src", f"{name}.py")).read()

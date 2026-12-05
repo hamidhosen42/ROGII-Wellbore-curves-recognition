@@ -24,7 +24,7 @@ def build(w):
     L = np.asarray(Image.open(f'data/train_masks_b12/{w}.png'))
     d, (iy, ix) = ndi.distance_transform_edt(L == 0, return_indices=True)
     lab = np.where(d <= 3, L[iy, ix], 0)
-    c = colour_rows.colour_row_curves(m, rgb, **KW)
+    c = colour_rows.colour_row_curves(m, rgb, **KW, **({'extra': colour_rows.ridge(p, int(os.environ['RIDGE']))} if os.environ.get('RIDGE') else {}))
     X = curve_feats.feats(c, p, rgb)
     info = []
     for cv in c:
