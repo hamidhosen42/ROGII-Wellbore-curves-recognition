@@ -19,3 +19,5 @@ work/*
 !work/*.txt
 !work/*.json
 !work/*.py
+# local Claude Code settings
+.claude/

@@ -24,7 +24,23 @@ The score is a curve-level panoptic-quality metric (Curve-PQ):
 This makes it as much a **grouping** problem as a segmentation problem. Finding the ink is easy; deciding which
 pixel belongs to which curve, where curves touch or cross, is hard.
 
-## 2. What we built, in order
+## 2. Architecture
+
+**Early-phase pipeline (this repository).** The host's public U-Net produces a curve probability map. Everything
+after the map is our code in `src/`. Row A is the best version, public LB 0.6663. Row B shows the earlier versions
+that led to it. The drawing script is `docs/figures/make_early_pipeline.py`.
+
+![Early-phase pipeline](docs/figures/early_pipeline.png)
+
+**Final team solution (private LB 0.8625).** The public 0.8545 pipeline runs unchanged. Our mode-aware residual
+editor works on top of it: a LightGBM model that deletes, adds or replaces whole curves in each 1,600-row window.
+Its candidate curves include the colour-rows decoder from this repository, run on our own U-Net maps. Code and
+details: [team repository](https://github.com/Foysal348/rogii2-wellbore-curve-tracing), `Experiment 23` and
+`Write-up/`.
+
+![Final solution architecture](docs/figures/final_architecture.png)
+
+## 3. What we built, in order
 
 | Date (2026) | Step | Code | Public LB |
 |---|---|---|---|
@@ -38,7 +54,7 @@ pixel belongs to which curve, where curves touch or cross, is hard.
 After 5 Dec the work moved to the team repository: our own U-Net and ConvNeXtV2 maps, window selectors,
 instance embeddings, then the public 0.8545 pipeline plus our residual editor.
 
-## 3. Main findings from this phase
+## 4. Main findings from this phase
 
 All numbers below are local scores with the official metric. They come from two fixed sets of 40 wells from
 train batch b12: `val40`, used for tuning, and `hold40`, used for checking.
@@ -68,7 +84,7 @@ train batch b12: `val40`, used for tuning, and `hold40`, used for checking.
 6. **The local hold40 ranking matched the LB ranking** for every variant set we submitted. The ridge, for example,
    was predicted at +0.021 and gave +0.019 on the LB.
 
-## 4. Repository layout
+## 5. Repository layout
 
 ```
 src/                     core library (all run locally on CPU)
@@ -92,11 +108,12 @@ work/                    analysis scripts and their text results
   sweep_*.txt, eval_*.txt, tol*.txt   sweep and evaluation logs (mean S per config)
   crows_filter.py, crows_oracle.py, hybrid.py, inst_oracle.py, miss_why.py, colour_sep.py, draw_curves.py
   tomorrow_variants.json the 5 linking variants of the 30 Nov GPU run
+docs/figures/             architecture diagrams (early_pipeline.png, final_architecture.png) + drawing script
 validate_submission.py   format/rule checker for a submission zip (run before every submit)
 ROGII Wellbore curves recognition — deep research report.pdf   literature review written before we started
 ```
 
-## 5. How to run
+## 6. How to run
 
 **Environment.** Python 3.12 with the following packages. The versions are the ones we used.
 
@@ -153,7 +170,7 @@ Run times we measured:
 **Credentials.** The scripts read the Kaggle token from a local `token.txt` into the `KAGGLE_API_TOKEN`
 environment variable. `token.txt`, `kaggle.json`, `data/`, weights (`*.pt`) and zips are git-ignored.
 
-## 6. Credits
+## 7. Credits
 
 - The competition host (asimandia) for the data, the metric and the public U-Net baseline. `src/host.py` is
   their code, with only the linking constants turned into arguments.
